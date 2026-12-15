@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.3.1
+
+- Browser theme: images are PNG now – Chromium/Brave refused to load the theme with JPGs ("Could not load theme"), so nothing happened
+
 ## v1.3 – it's alive 🌸
 
 - **Animated wallpaper** (new default): Neon Night with falling sakura petals, flickering neon signs and city windows that switch on and off. Petal amount and wind are adjustable, every effect can be switched off, and it pauses while a maximized/fullscreen window covers the desktop

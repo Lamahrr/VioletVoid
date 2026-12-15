@@ -84,7 +84,7 @@ The installer asks for every component (`[Y/n]`) and which wallpaper you want. A
 
 Widgets are placed automatically on your primary screen based on its size and your panels (plasmashell restarts once for ~3 s). Widgets you already placed keep their position when you re-run the installer.
 
-**Browser theme:** browsers only allow themes from their store or loaded by hand, so this is one manual step — open `brave://extensions` (or `chrome://extensions`), switch on **Developer mode**, click **Load unpacked** and pick `~/Downloads/VioletVoid-browser-theme`. Keep that folder; the browser reads the theme from it. (Flatpak browsers can only see your Downloads folder, that's why it lands there.)
+**Browser theme:** browsers only allow themes from their store or loaded by hand, so this is one manual step — open `brave://extensions` (or `chrome://extensions`), switch on **Developer mode**, click **Load unpacked** and pick `~/Downloads/VioletVoid-browser-theme`. Keep that folder; the browser reads the theme from it. Themes don't show up in the extension list – you'll just see the new colors right away. (Flatpak browsers can only see your Downloads folder, that's why it lands there.)
 
 ## ⚙️ Widget settings
 
