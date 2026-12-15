@@ -1,13 +1,13 @@
 {
   "manifest_version": 3,
   "name": "VioletVoid",
-  "version": "1.3",
+  "version": "1.3.1",
   "description": "Purple/black anime-gaming browser theme – part of the VioletVoid KDE theme (github.com/Lamahrr/VioletVoid)",
   "icons": { "128": "images/icon128.png" },
   "theme": {
     "images": {
-      "theme_frame": "images/frame.jpg",
-      "theme_ntp_background": "images/ntp.jpg"
+      "theme_frame": "images/frame.png",
+      "theme_ntp_background": "images/ntp.png"
     },
     "colors": {
       "frame": [14, 10, 21],
