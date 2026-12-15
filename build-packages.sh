@@ -12,5 +12,6 @@ done
 (cd "$HERE/look-and-feel" && tar czf "$OUT/VioletVoid-global-theme.tar.gz" VioletVoid)
 cp "$HERE/colors/VioletVoid.colors" "$OUT/"
 (cd "$HERE/wallpapers" && zip -q "$OUT/VioletVoid-wallpapers.zip" NeonNight.jpg Flow.jpg Retro.jpg)
+(cd "$HERE/cursors" && tar czf "$OUT/VioletVoid-cursors.tar.gz" VioletVoid-cursors)
 (cd "$HERE" && zip -qr "$OUT/VioletVoid-browser-theme.zip" browser-theme)
 ls -lh "$OUT"

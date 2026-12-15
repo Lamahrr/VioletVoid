@@ -4,7 +4,7 @@
 
 **A purple/black anime × gaming theme for KDE Plasma 6** — made on Bazzite, works on any Plasma 6 desktop.
 
-Animated neon night-city wallpaper · neon clock · *Continue* card for your games (Steam, emulators, Lutris, Heroic) · Now Playing · subtle system HUD · "PRESS START" splash screen
+Animated neon night-city wallpaper · neon clock · *Continue* card for your games (Steam, emulators, Lutris, Heroic) · Now Playing · subtle system HUD · violet cursor · "PRESS START" splash screen
 
 ![Desktop](screenshots/desktop.jpg)
 
@@ -26,6 +26,7 @@ Animated neon night-city wallpaper · neon clock · *Continue* card for your gam
 | 📊 **System HUD** | CPU / GPU / VRAM / RAM + temperatures as thin bars. Stays at 45 % opacity, lights up on hover, turns pink/red when things get hot |
 | 🎮 **Splash screen** | `V I O L E T V O I D` + blinking "PRESS START" + gradient loading bar |
 | 📁 **Purple folders** | Papirus-Dark with violet folder icons — built as a tiny extra theme, Papirus itself is never touched. Any other Papirus folder color works too |
+| 🖱️ **Violet cursor** | Rounded violet-gradient cursors with a dark rim (readable on light and dark backgrounds) — arrow, hand, text, resize, busy spinner and more |
 | 💻 **Konsole profile** | Matching terminal colors, Fira Code, slight blur |
 | 🌙 **fastfetch** | Crescent moon over a neon city as logo, violet keys, colored bars |
 | 🌐 **Browser theme** | Brave / Chrome / Chromium theme: dark violet tabs and toolbar, Neon Night on the new tab page |
@@ -38,7 +39,8 @@ Animated neon night-city wallpaper · neon clock · *Continue* card for your gam
   <img src="screenshots/hud.jpg" width="19%">
 </p>
 <p align="center">
-  <img src="screenshots/nowplaying.jpg" width="45%">
+  <img src="screenshots/nowplaying.jpg" width="38%">
+  <img src="screenshots/cursors.jpg" width="60%">
 </p>
 <p align="center"><img src="screenshots/fastfetch.jpg" width="70%"></p>
 
@@ -69,6 +71,7 @@ The installer asks for every component (`[Y/n]`) and which wallpaper you want. A
 |---|---|
 | `colors` | Color scheme, purple accent, Breeze window decoration |
 | `icons` | Papirus-Dark icons with **purple folders** (needs Papirus) |
+| `cursor` | Violet mouse cursor |
 | `konsole` | Konsole profile + colors |
 | `fastfetch` | fastfetch config + logo (your own `config.jsonc` is not touched; on Bazzite the `fastfetch` alias is pointed at it) |
 | `browser` | Brave/Chrome theme, copied to your *Downloads* folder (see below) |
@@ -132,7 +135,7 @@ Backups live in `~/.local/share/violetvoid/backups/`.
 
 ## 📦 KDE Store / single parts
 
-`./build-packages.sh` builds `.plasmoid` files for each widget, the animated wallpaper plugin, the global theme, the color scheme, the browser theme and a wallpaper zip into `dist/` — ready to install via *Get New Widgets → Install from file* or to upload to [store.kde.org](https://store.kde.org).
+`./build-packages.sh` builds `.plasmoid` files for each widget, the animated wallpaper plugin, the global theme, the color scheme, the cursors, the browser theme and a wallpaper zip into `dist/` — ready to install via *Get New Widgets → Install from file* or to upload to [store.kde.org](https://store.kde.org).
 
 ## 📄 License
 
