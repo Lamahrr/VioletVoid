@@ -21,6 +21,9 @@ PlasmoidItem {
         function onLutrisPathChanged() { root.refresh() }
         function onUseSteamChanged() { root.refresh() }
         function onUseLutrisChanged() { root.refresh() }
+        function onUseShortcutsChanged() { root.refresh() }
+        function onUseHeroicChanged() { root.refresh() }
+        function onHeroicPathChanged() { root.refresh() }
     }
     readonly property string script: Qt.resolvedUrl("../code/recent_games.py").toString().replace("file://", "")
 
@@ -37,10 +40,13 @@ PlasmoidItem {
     function refresh() {
         var src = [];
         if (cfg.useSteam) src.push("steam");
+        if (cfg.useSteam && cfg.useShortcuts) src.push("shortcuts");
         if (cfg.useLutris) src.push("lutris");
+        if (cfg.useHeroic) src.push("heroic");
         exec.connectSource("python3 " + q(root.script) + " --count " + count
                            + " --sources " + q(src.join(",")) + " --steam-path " + q(cfg.steamPath)
-                           + " --lutris-path " + q(cfg.lutrisPath) + " # " + Date.now())
+                           + " --lutris-path " + q(cfg.lutrisPath) + " --heroic-path " + q(cfg.heroicPath)
+                           + " # " + Date.now())
     }
     Timer { interval: 60000; running: true; repeat: true; triggeredOnStart: true; onTriggered: root.refresh() }
 
@@ -207,7 +213,7 @@ PlasmoidItem {
                             height: badgeText.implicitHeight + 4 * face.s
                             radius: height / 2
                             color: "#cc0a0710"
-                            border.color: card.modelData.source === "lutris" ? "#f59e0b" : "#a855f7"
+                            border.color: ({ lutris: "#f59e0b", heroic: "#22d3ee" })[card.modelData.source] || "#a855f7"
                             border.width: 1
                             opacity: card.hovered ? 1 : 0.7
                             Behavior on opacity { NumberAnimation { duration: 160 } }
@@ -277,7 +283,7 @@ PlasmoidItem {
             visible: root.games.length === 0
             anchors.centerIn: parent
             horizontalAlignment: Text.AlignHCenter
-            text: root.error === "nolauncher" ? "NO LAUNCHER FOUND\ncheck Steam / Lutris in settings" : "NO SAVE DATA"
+            text: root.error === "nolauncher" ? "NO LAUNCHER FOUND\ncheck the launchers in settings" : "NO SAVE DATA"
             color: "#7a5fa0"
             font.family: "Fira Code"; font.pixelSize: 16 * face.s
             font.letterSpacing: 4

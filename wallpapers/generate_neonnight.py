@@ -6,6 +6,12 @@ from PIL import Image, ImageDraw, ImageFilter, ImageChops, ImageFont
 
 W, H = (int(sys.argv[1]), int(sys.argv[2])) if len(sys.argv) >= 3 else (3840, 2160)
 OUT = sys.argv[3] if len(sys.argv) >= 4 else "VioletVoid-NeonNight.png"
+# layer mode (used by build_animated.py): VV_SIGNS = sign brightness, VV_PETALS=0 drops the painted petals,
+# VV_META = json file that receives sign boxes + lit windows, VV_NOISE = fixed grain seed
+import os, json
+SIGN_GAIN = float(os.environ.get("VV_SIGNS", "1"))
+PETALS = os.environ.get("VV_PETALS", "1") != "0"
+META = {"size": [W, H], "signs": [], "windows": []}
 S = W / 3840
 R = random.Random(42)
 CJK = "/usr/share/fonts/google-noto-sans-cjk-fonts/NotoSansCJK-Bold.ttc"
@@ -93,7 +99,9 @@ def city(base, hmin, hmax, wmin, wmax, color, win_p, win_cols, seed, antenna=Fal
             xx = x + 20 * S
             while xx < x + bw - 20 * S - ww:
                 if rr.random() < win_p * (1.8 if (int(yy) // 200) % 3 == 0 else .6):
-                    lt.rectangle([xx, yy, xx + ww, yy + wh], fill=rr.choice(win_cols))
+                    wc = rr.choice(win_cols)
+                    lt.rectangle([xx, yy, xx + ww, yy + wh], fill=wc)
+                    if seed == 7: META["windows"].append([round(xx), round(yy), round(ww) + 1, round(wh) + 1])
                 xx += gx
             yy += gy
         blds.append((x, top, bw, bh))
@@ -131,6 +139,7 @@ for (txt, col), b in zip(texts, cands):
     sy = top + 80 * S + R.random() * 120 * S
     h = len(txt) * ch + 2 * pad
     sg.rounded_rectangle([sx, sy, sx + ch + 2 * pad, sy + h], radius=int(10 * S), outline=col, width=int(5 * S))
+    META["signs"].append([round(sx), round(sy), round(ch + 2 * pad), round(h)])
     for i, c in enumerate(txt):
         sg.text((sx + pad + ch / 2, sy + pad + i * ch + ch / 2), c, font=fs, fill=col, anchor="mm")
 # a horizontal one
@@ -140,6 +149,8 @@ tw = sg.textlength(t, font=fh)
 hx, hy = hb[0] + hb[2] / 2 - tw / 2, hb[1] + 40 * S
 sg.rounded_rectangle([hx - 30 * S, hy - 20 * S, hx + tw + 30 * S, hy + 100 * S], radius=int(12 * S), outline=(232, 121, 249), width=int(5 * S))
 sg.text((hx, hy + 40 * S), t, font=fh, fill=(255, 200, 250), anchor="lm")
+META["signs"].append([round(hx - 30 * S), round(hy - 20 * S), round(tw + 60 * S), round(120 * S)])
+if SIGN_GAIN != 1: signs = signs.point(lambda v: int(v * SIGN_GAIN))
 img = ImageChops.add(img, glow(signs, ((60, 1.1), (18, 1.0), (4, .9))))
 
 # ---------------- foreground: utility pole + wires + railing
@@ -176,7 +187,7 @@ for (ax, ay, k) in arms[:5]:
 img = Image.composite(Image.new("RGB", (W, H), (7, 3, 12)), img, fg)
 # ---------------- sakura petals
 pet = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-for i in range(70):
+for i in range(70 if PETALS else 0):
     z = R.random()  # depth
     size = (8 + 22 * z) * S
     p = Image.new("RGBA", (int(size * 2.2), int(size * 2.2)), (0, 0, 0, 0))
@@ -208,7 +219,13 @@ vig = Image.radial_gradient("L").resize((int(W * 1.5), int(H * 1.7)), Image.BILI
 vig = vig.point(lambda v: int(255 * max(.35, 1 - (v / 255) ** 1.8 * 1.0)))
 vig = vig.crop((int(W * .25), int(H * .35), int(W * .25) + W, int(H * .35) + H))
 img = Image.composite(img, Image.new("RGB", (W, H), (4, 2, 8)), vig)
-n = Image.effect_noise((W, H), 10)
+if os.environ.get("VV_NOISE"):  # reproducible grain so several renders line up pixel-exactly
+    n = Image.frombytes("L", (W, H), random.Random(int(os.environ["VV_NOISE"])).randbytes(W * H))
+    n = n.point(lambda v: 128 + (v - 128) * 17 // 128)
+else:
+    n = Image.effect_noise((W, H), 10)
 img = ImageChops.add(img, Image.merge("RGB", (n, n, n)), offset=-128)
-img.save(OUT, optimize=True)
+img.save(OUT, optimize=True) if OUT.endswith(".png") else img.save(OUT, quality=93)
+if os.environ.get("VV_META"):
+    json.dump(META, open(os.environ["VV_META"], "w"))
 print("wrote", OUT, W, H)

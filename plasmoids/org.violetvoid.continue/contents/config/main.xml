@@ -7,6 +7,9 @@
     <entry name="steamPath" type="String"><default></default></entry>
     <entry name="useSteam" type="Bool"><default>true</default></entry>
     <entry name="useLutris" type="Bool"><default>true</default></entry>
+    <entry name="useShortcuts" type="Bool"><default>true</default></entry>
+    <entry name="useHeroic" type="Bool"><default>true</default></entry>
+    <entry name="heroicPath" type="String"><default></default></entry>
     <entry name="lutrisPath" type="String"><default></default></entry>
     <entry name="showSourceBadge" type="Bool"><default>true</default></entry>
   </group>

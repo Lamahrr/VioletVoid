@@ -6,18 +6,22 @@ set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 D="$HOME/.local/share"
 STATE="$D/violetvoid"
-ALL=(colors icons konsole wallpaper splash clock continue hud)
+ALL=(colors icons cursor konsole fastfetch browser wallpaper splash clock continue hud nowplaying)
 declare -A DESC=(
   [colors]="Color scheme + purple accent + window decoration"
   [icons]="Papirus-Dark icons with purple folders (needs Papirus)"
+  [cursor]="Violet mouse cursor"
   [konsole]="Konsole terminal profile"
-  [wallpaper]="Wallpaper for desktop + lock screen"
+  [fastfetch]="fastfetch config with VioletVoid logo (keeps an existing config)"
+  [browser]="Brave/Chrome theme (you load it once in the browser)"
+  [wallpaper]="Wallpaper for desktop + lock screen (animated Neon Night)"
   [splash]="Global theme + 'PRESS START' splash screen"
   [clock]="Widget: neon clock (top centre)"
-  [continue]="Widget: 'Continue' – recently played Steam & Lutris games"
+  [continue]="Widget: 'Continue' – recent games (Steam, emulators, Lutris, Heroic)"
   [hud]="Widget: subtle system HUD (CPU/GPU/RAM)"
+  [nowplaying]="Widget: Now Playing (Spotify, browser, any player)"
 )
-WALLPAPER="neonnight"
+WALLPAPER="animated"
 FOLDERS="violet"
 YES=0; SELECTED=(); EXCLUDE=(); RESTART=1
 
@@ -35,7 +39,8 @@ Usage: ./install.sh [options]
   -a, --all               install everything
   -o, --only a,b,c        install only these components
   -x, --without a,b,c     install everything except these
-  -w, --wallpaper NAME    neonnight (default) | flow | retro
+  -w, --wallpaper NAME    animated (default: Neon Night with falling petals and
+                          flickering neon) | neonnight (static) | flow | retro
   -f, --folders COLOR     folder color for the icons: violet (default), magenta,
                           pink, black, indigo, … or blue (= plain Papirus-Dark)
   -y, --yes               don't ask, use defaults / given options
@@ -67,7 +72,7 @@ while [ $# -gt 0 ]; do
   esac
   shift
 done
-case "$WALLPAPER" in neonnight|flow|retro) ;; *) echo "unknown wallpaper: $WALLPAPER"; exit 1 ;; esac
+case "$WALLPAPER" in animated|neonnight|flow|retro) ;; *) echo "unknown wallpaper: $WALLPAPER"; exit 1 ;; esac
 for k in "${SELECTED[@]:-}" "${EXCLUDE[@]:-}"; do
   [ -z "$k" ] || [[ " ${ALL[*]} " == *" $k "* ]] || { echo "unknown component: $k"; list; exit 1; }
 done
@@ -92,8 +97,8 @@ else
     [[ "${a,,}" == n* ]] || want+=("$k")
   done
   if [[ " ${want[*]} " == *" wallpaper "* || " ${want[*]} " == *" splash "* ]]; then
-    echo; read -rp "  Wallpaper: [1] Neon Night (anime city)  [2] Flow  [3] Retro grid  > " a
-    case "$a" in 2) WALLPAPER=flow ;; 3) WALLPAPER=retro ;; *) WALLPAPER=neonnight ;; esac
+    echo; read -rp "  Wallpaper: [1] Neon Night animated  [2] Neon Night static  [3] Flow  [4] Retro grid  > " a
+    case "$a" in 2) WALLPAPER=neonnight ;; 3) WALLPAPER=flow ;; 4) WALLPAPER=retro ;; *) WALLPAPER=animated ;; esac
   fi
   if [[ " ${want[*]} " == *" icons "* ]] && has_icons; then
     read -rp "  Folder color: violet, magenta, pink, black, indigo, blue (original) … [violet] > " a
@@ -109,7 +114,7 @@ on() { [[ " ${want[*]} " == *" $1 "* ]]; }
 BK="$STATE/backups/backup-$(date +%Y%m%d-%H%M%S)"
 info "Backing up your current config to $BK"
 mkdir -p "$BK"
-for f in kdeglobals kwinrc breezerc plasmarc ksplashrc konsolerc kscreenlockerrc plasma-org.kde.plasma.desktop-appletsrc; do
+for f in kdeglobals kwinrc breezerc plasmarc ksplashrc konsolerc kscreenlockerrc kcminputrc plasma-org.kde.plasma.desktop-appletsrc; do
   [ -f "$HOME/.config/$f" ] && cp -a "$HOME/.config/$f" "$BK/"
 done
 grep -m1 '^Image=' "$HOME/.config/plasma-org.kde.plasma.desktop-appletsrc" 2>/dev/null | cut -d= -f2- > "$BK/wallpaper.txt" || true
@@ -135,6 +140,9 @@ fi
 cp "$HERE/konsole/VioletVoid.colorscheme" "$HERE/konsole/VioletVoid.profile" "$D/konsole/"
 for PL in "$HERE"/plasmoids/*/; do
   kpackagetool6 -t Plasma/Applet -u "$PL" >/dev/null 2>&1 || kpackagetool6 -t Plasma/Applet -i "$PL" >/dev/null
+done
+for PL in "$HERE"/wallpaper-plugins/*/; do
+  kpackagetool6 -t Plasma/Wallpaper -u "$PL" >/dev/null 2>&1 || kpackagetool6 -t Plasma/Wallpaper -i "$PL" >/dev/null
 done
 
 # ---------- apply
@@ -163,6 +171,35 @@ if on icons; then
     warn "Papirus icon theme not found – skipped (install papirus-icon-theme and re-run with --only icons)"
   fi
 fi
+if on cursor; then
+  info "Mouse cursor"
+  for dir in "$HOME/.icons" "$D/icons"; do   # ~/.icons for Plasma, ~/.local/share/icons for Flatpak apps
+    mkdir -p "$dir"; rm -rf "$dir/VioletVoid-cursors"; cp -a "$HERE/cursors/VioletVoid-cursors" "$dir/"
+  done
+  plasma-apply-cursortheme VioletVoid-cursors >/dev/null 2>&1 || kwriteconfig6 --file kcminputrc --group Mouse --key cursorTheme VioletVoid-cursors
+fi
+if on fastfetch; then
+  info "fastfetch: ~/.config/fastfetch/violetvoid.jsonc"
+  FF="$HOME/.config/fastfetch"; mkdir -p "$FF"
+  cp "$HERE/fastfetch/logo.txt" "$FF/violetvoid-logo.txt"
+  cp "$HERE/fastfetch/config.jsonc" "$FF/violetvoid.jsonc"
+  # distros like Bazzite alias 'fastfetch' to their own config – point it at ours (marked block, removed by uninstall.sh)
+  for rc in "$HOME/.bashrc" "$HOME/.zshrc"; do
+    [ -f "$rc" ] || continue
+    sed -i '/# >>> VioletVoid fastfetch >>>/,/# <<< VioletVoid fastfetch <<</d' "$rc"
+    printf '%s
+' '# >>> VioletVoid fastfetch >>>' "alias fastfetch='/usr/bin/env fastfetch -c ~/.config/fastfetch/violetvoid.jsonc'" '# <<< VioletVoid fastfetch <<<' >> "$rc"
+  done
+  echo "    open a new terminal and run: fastfetch"
+fi
+if on browser; then
+  # Flatpak browsers can only read the Downloads folder, so the theme lives there
+  DL=$(xdg-user-dir DOWNLOAD 2>/dev/null || echo "$HOME/Downloads"); [ -d "$DL" ] || DL="$HOME/Downloads"
+  rm -rf "$DL/VioletVoid-browser-theme"; mkdir -p "$DL"; cp -r "$HERE/browser-theme" "$DL/VioletVoid-browser-theme"
+  info "Browser theme copied to $DL/VioletVoid-browser-theme"
+  echo "    Brave/Chrome: open brave://extensions (or chrome://extensions) › Developer mode ON ›"
+  echo "    'Load unpacked' › pick that folder. Keep the folder – the browser reads the theme from it."
+fi
 if on konsole; then
   info "Konsole profile"
   kwriteconfig6 --file konsolerc --group "Desktop Entry" --key DefaultProfile VioletVoid.profile
@@ -174,20 +211,30 @@ if on splash; then
   kwriteconfig6 --file ksplashrc --group KSplash --key Engine KSplashQML
 fi
 if on wallpaper; then
-  info "Wallpaper: $WPNAME"
-  plasma-apply-wallpaperimage "$D/wallpapers/VioletVoid-$WPNAME" >/dev/null || true
+  if [ "$WALLPAPER" = animated ]; then
+    info "Wallpaper: Neon Night (animated) – right-click desktop › Configure Desktop to tune petals & flicker"
+    dbus-send --session --print-reply --dest=org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript \
+      string:'var d = desktops(); for (var i = 0; i < d.length; i++) d[i].wallpaperPlugin = "org.violetvoid.neonnight";' >/dev/null 2>&1 \
+      || warn "Could not talk to plasmashell – pick 'VioletVoid Neon Night (animated)' in Configure Desktop"
+  else
+    info "Wallpaper: $WPNAME"
+    plasma-apply-wallpaperimage "$D/wallpapers/VioletVoid-$WPNAME" >/dev/null || true
+  fi
   kwriteconfig6 --file kscreenlockerrc --group Greeter --group Wallpaper --group org.kde.image --group General \
     --key Image "file://$D/wallpapers/VioletVoid-$WPNAME"
 fi
 dbus-send --session --type=signal /KWin org.kde.KWin.reloadConfig 2>/dev/null || true
 
 # ---------- widgets: add the ones that are missing, keep positions of existing ones
-W_LIST=(); on clock && W_LIST+=(clock); on continue && W_LIST+=(continue); on hud && W_LIST+=(hud)
+W_LIST=(); for w in clock continue hud nowplaying; do on $w && W_LIST+=($w); done
 if [ ${#W_LIST[@]} -gt 0 ]; then
   info "Widgets: ${W_LIST[*]}"
   JS='
 var want = ['"$(printf '"%s",' "${W_LIST[@]}")"'];
-var d = desktops()[0], g = screenGeometry(d.screen);
+// the primary screen is screen 0 in Plasma 6 – put the widgets there, not on a random monitor
+var ds = desktops(), d = ds[0];
+for (var i = 0; i < ds.length; i++) if (ds[i].screen === 0) { d = ds[i]; break; }
+var g = screenGeometry(d.screen);
 var top = 0, bottom = 0, left = 0, right = 0, ps = panels();
 for (var i = 0; i < ps.length; i++) {
   if (ps[i].screen !== d.screen) continue;
@@ -199,7 +246,8 @@ var aw = g.width - left - right, ah = g.height - top - bottom, m = 48;
 var geo = {
   clock:    [Math.round(g.width / 2 - left - 360), 24, 720, 288],
   "continue": [m, ah - m - 336, 464, 336],
-  hud:      [aw - m - 272, ah - m - 144, 272, 144]
+  hud:      [aw - m - 272, ah - m - 144, 272, 144],
+  nowplaying: [Math.round(aw / 2 - 220), ah - m - 132, 440, 132]
 };
 var key = "ItemGeometries-" + g.width + "x" + g.height;
 d.currentConfigGroup = [];
