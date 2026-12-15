@@ -39,6 +39,9 @@ if [ $PURGE -eq 1 ]; then
   done
   rm -rf "$D/plasma/look-and-feel/VioletVoid" "$D/wallpapers/VioletVoid-"* \
          "$D/color-schemes/VioletVoid.colors" "$D/konsole/VioletVoid.colorscheme" "$D/konsole/VioletVoid.profile"
+  for t in "$HOME"/.local/share/icons/Papirus-Dark-*; do
+    grep -q "made by VioletVoid" "$t/index.theme" 2>/dev/null && rm -rf "$t"
+  done
   rm -f "$STATE/installed"
   echo "    (backups kept in $STATE/backups)"
 fi

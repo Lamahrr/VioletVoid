@@ -20,6 +20,7 @@ Neon night-city wallpaper · animated neon clock · *Continue* card for your Ste
 | ▶️ **Continue widget** | Your last played **Steam and Lutris** games with cover art and playtime. Hover → glow + play button, click → game launches in the right launcher |
 | 📊 **System HUD** | CPU / GPU / VRAM / RAM + temperatures as thin bars. Stays at 45 % opacity, lights up on hover, turns pink/red when things get hot |
 | 🎮 **Splash screen** | `V I O L E T V O I D` + blinking "PRESS START" + gradient loading bar |
+| 📁 **Purple folders** | Papirus-Dark with violet folder icons — built as a tiny extra theme, Papirus itself is never touched. Any other Papirus folder color works too |
 | 💻 **Konsole profile** | Matching terminal colors, Fira Code, slight blur |
 
 **Everything is optional** — pick components in the installer, and switch widget features on/off in each widget's settings.
@@ -29,6 +30,8 @@ Neon night-city wallpaper · animated neon clock · *Continue* card for your Ste
   <img src="screenshots/continue.jpg" width="30%">
   <img src="screenshots/hud.jpg" width="19%">
 </p>
+
+<p align="center"><img src="screenshots/folders.jpg" width="70%"></p>
 
 ## 🚀 Install
 
@@ -47,13 +50,14 @@ The installer asks for every component (`[Y/n]`) and which wallpaper you want. A
 ./install.sh --only colors,wallpaper      # just these
 ./install.sh --without hud,konsole        # everything except these
 ./install.sh --all --wallpaper flow       # neonnight (default) | flow | retro
+./install.sh --only icons --folders pink  # folder color: violet (default), magenta, pink, black, … or blue
 ./install.sh --list                       # show components
 ```
 
 | Component | What it does |
 |---|---|
 | `colors` | Color scheme, purple accent, Breeze window decoration |
-| `icons` | Papirus-Dark icons (if installed) |
+| `icons` | Papirus-Dark icons with **purple folders** (needs Papirus) |
 | `konsole` | Konsole profile + colors |
 | `wallpaper` | Desktop + lock screen wallpaper |
 | `splash` | Global theme + "PRESS START" splash screen |
