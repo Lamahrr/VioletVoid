@@ -7,12 +7,12 @@
             }
         ],
         "Category": "Games",
-        "Description": "Continue your recently played Steam games",
+        "Description": "Continue your recently played Steam and Lutris games",
         "Icon": "steam",
         "Id": "org.violetvoid.continue",
         "License": "GPL-2.0+",
         "Name": "VioletVoid Continue",
-        "Version": "1.0",
+        "Version": "1.1",
         "Website": "https://github.com/Lamahrr/VioletVoid"
     },
     "X-Plasma-API-Minimum-Version": "6.0"

@@ -15,8 +15,14 @@ PlasmoidItem {
     readonly property var cfg: Plasmoid.configuration
     readonly property int count: Math.max(1, Math.min(5, cfg.gameCount))
     onCountChanged: refresh()
-    Connections { target: Plasmoid.configuration; function onSteamPathChanged() { root.refresh() } }
-    readonly property string script: Qt.resolvedUrl("../code/steam_recent.py").toString().replace("file://", "")
+    Connections {
+        target: Plasmoid.configuration
+        function onSteamPathChanged() { root.refresh() }
+        function onLutrisPathChanged() { root.refresh() }
+        function onUseSteamChanged() { root.refresh() }
+        function onUseLutrisChanged() { root.refresh() }
+    }
+    readonly property string script: Qt.resolvedUrl("../code/recent_games.py").toString().replace("file://", "")
 
     P5Support.DataSource {
         id: exec
@@ -27,14 +33,19 @@ PlasmoidItem {
             disconnectSource(source)
         }
     }
+    function q(v) { return "'" + String(v || "").replace(/'/g, "") + "'" }
     function refresh() {
-        var p = (cfg.steamPath || "").replace(/'/g, "");
-        exec.connectSource("python3 '" + root.script + "' " + count + " '" + p + "' # " + Date.now())
+        var src = [];
+        if (cfg.useSteam) src.push("steam");
+        if (cfg.useLutris) src.push("lutris");
+        exec.connectSource("python3 " + q(root.script) + " --count " + count
+                           + " --sources " + q(src.join(",")) + " --steam-path " + q(cfg.steamPath)
+                           + " --lutris-path " + q(cfg.lutrisPath) + " # " + Date.now())
     }
     Timer { interval: 60000; running: true; repeat: true; triggeredOnStart: true; onTriggered: root.refresh() }
 
     function hours(min) {
-        return min >= 60 ? Math.round(min / 60) + " h" : min + " min"
+        return min >= 60 ? Math.round(min / 60) + " h" : (min < 1 ? "< 1 min" : min + " min")
     }
 
     fullRepresentation: Item {
@@ -188,6 +199,28 @@ PlasmoidItem {
                             brightness: card.hovered ? 0.05 : -0.08
                             Behavior on brightness { NumberAnimation { duration: 180 } }
                         }
+                        // launcher badge
+                        Rectangle {
+                            visible: root.cfg.showSourceBadge && !!card.modelData.source
+                            x: 6 * face.s; y: 6 * face.s
+                            width: badgeText.implicitWidth + 10 * face.s
+                            height: badgeText.implicitHeight + 4 * face.s
+                            radius: height / 2
+                            color: "#cc0a0710"
+                            border.color: card.modelData.source === "lutris" ? "#f59e0b" : "#a855f7"
+                            border.width: 1
+                            opacity: card.hovered ? 1 : 0.7
+                            Behavior on opacity { NumberAnimation { duration: 160 } }
+                            Text {
+                                id: badgeText
+                                anchors.centerIn: parent
+                                text: (card.modelData.source || "").toUpperCase()
+                                color: "#e8def5"
+                                font.family: "Fira Code"; font.weight: Font.Bold
+                                font.pixelSize: 9 * face.s
+                                font.letterSpacing: 1
+                            }
+                        }
                         // play badge on hover
                         Rectangle {
                             anchors.centerIn: parent
@@ -234,7 +267,7 @@ PlasmoidItem {
                         anchors.fill: parent
                         hoverEnabled: true
                         cursorShape: Qt.PointingHandCursor
-                        onClicked: Qt.openUrlExternally("steam://rungameid/" + card.modelData.appid)
+                        onClicked: Qt.openUrlExternally(card.modelData.launch)
                     }
                 }
             }
@@ -244,7 +277,7 @@ PlasmoidItem {
             visible: root.games.length === 0
             anchors.centerIn: parent
             horizontalAlignment: Text.AlignHCenter
-            text: root.error === "nosteam" ? "NO STEAM FOUND\nset the folder in settings" : "NO SAVE DATA"
+            text: root.error === "nolauncher" ? "NO LAUNCHER FOUND\ncheck Steam / Lutris in settings" : "NO SAVE DATA"
             color: "#7a5fa0"
             font.family: "Fira Code"; font.pixelSize: 16 * face.s
             font.letterSpacing: 4

@@ -9,4 +9,4 @@ All code (shell scripts, Python, QML, color schemes) is licensed under the
 **GNU General Public License v2.0 or later** – see `LICENSE`.
 
 Game cover art shown by the *Continue* widget is **not** part of this project: it is read at
-runtime from your own local Steam cache and belongs to its respective owners.
+runtime from your own local Steam/Lutris cache and belongs to its respective owners.
