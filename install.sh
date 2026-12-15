@@ -6,11 +6,10 @@ set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 D="$HOME/.local/share"
 STATE="$D/violetvoid"
-ALL=(colors icons cursor konsole fastfetch browser wallpaper splash clock continue hud nowplaying)
+ALL=(colors icons konsole fastfetch browser wallpaper splash clock continue hud nowplaying)
 declare -A DESC=(
   [colors]="Color scheme + purple accent + window decoration"
   [icons]="Papirus-Dark icons with purple folders (needs Papirus)"
-  [cursor]="Neon mouse cursor"
   [konsole]="Konsole terminal profile"
   [fastfetch]="fastfetch config with VioletVoid logo (keeps an existing config)"
   [browser]="Brave/Chrome theme (you load it once in the browser)"
@@ -170,13 +169,6 @@ if on icons; then
   else
     warn "Papirus icon theme not found – skipped (install papirus-icon-theme and re-run with --only icons)"
   fi
-fi
-if on cursor; then
-  info "Mouse cursor"
-  for dir in "$HOME/.icons" "$D/icons"; do   # ~/.icons for Plasma, ~/.local/share/icons for Flatpak apps
-    mkdir -p "$dir"; rm -rf "$dir/VioletVoid-cursors"; cp -a "$HERE/cursors/VioletVoid-cursors" "$dir/"
-  done
-  plasma-apply-cursortheme VioletVoid-cursors >/dev/null 2>&1 || kwriteconfig6 --file kcminputrc --group Mouse --key cursorTheme VioletVoid-cursors
 fi
 if on fastfetch; then
   info "fastfetch: ~/.config/fastfetch/violetvoid.jsonc"

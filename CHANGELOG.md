@@ -8,10 +8,9 @@
   - **Heroic** games (Epic, GOG, Amazon) – native and Flatpak
   - the game list is cached and only re-read when a launcher's data changes
 - New **Now Playing** widget (Spotify, browser, any MPRIS player)
-- New **neon mouse cursor**
 - New **fastfetch** config with a crescent-moon logo
 - New **Brave/Chrome theme**
-- Installer: widgets go to the **primary screen** on multi-monitor setups; new components `cursor`, `fastfetch`, `browser`, `nowplaying`; `uninstall.sh --purge` removes everything new as well
+- Installer: widgets go to the **primary screen** on multi-monitor setups; new components `fastfetch`, `browser`, `nowplaying`; `uninstall.sh --purge` removes everything new as well
 - Automatic checks on GitHub (shellcheck, JSON, a test for the Continue game scanner, package build)
 
 ## v1.2 – purple folders
