@@ -1,0 +1,19 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "lamahr"
+            }
+        ],
+        "Category": "System Information",
+        "Description": "Subtle VioletVoid system HUD",
+        "Icon": "utilities-system-monitor",
+        "Id": "org.violetvoid.hud",
+        "License": "GPL-2.0+",
+        "Name": "VioletVoid HUD",
+        "Version": "1.0",
+        "Website": "https://github.com/Lamahrr/VioletVoid"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

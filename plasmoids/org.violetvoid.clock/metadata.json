@@ -1,0 +1,19 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "lamahr"
+            }
+        ],
+        "Category": "Date and Time",
+        "Description": "VioletVoid neon desktop clock",
+        "Icon": "preferences-system-time",
+        "Id": "org.violetvoid.clock",
+        "License": "GPL-2.0+",
+        "Name": "VioletVoid Clock",
+        "Version": "1.0",
+        "Website": "https://github.com/Lamahrr/VioletVoid"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

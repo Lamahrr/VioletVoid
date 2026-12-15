@@ -1,0 +1,10 @@
+# never commit personal config backups
+backup-*/
+backups/
+# build output
+dist/
+# python
+__pycache__/
+*.pyc
+# full-size renders (the repo ships compressed .jpg)
+wallpapers/*.png

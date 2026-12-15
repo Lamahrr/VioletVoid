@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0">
+  <group name="General">
+    <entry name="showSeconds" type="Bool"><default>false</default></entry>
+    <entry name="use12h" type="Bool"><default>false</default></entry>
+    <entry name="showDate" type="Bool"><default>true</default></entry>
+    <entry name="showJapaneseDay" type="Bool"><default>true</default></entry>
+    <entry name="showDayXp" type="Bool"><default>true</default></entry>
+    <entry name="glowStrength" type="Int"><default>65</default></entry>
+  </group>
+</kcfg>

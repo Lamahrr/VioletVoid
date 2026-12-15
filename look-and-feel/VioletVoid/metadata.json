@@ -1,0 +1,14 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [{ "Name": "lamahr" }],
+        "Category": "",
+        "Description": "Purple/black gaming theme for Bazzite",
+        "Id": "VioletVoid",
+        "License": "GPL-2.0+",
+        "Name": "VioletVoid",
+        "Version": "1.0",
+        "Website": "https://github.com/Lamahrr/VioletVoid"
+    },
+    "X-Plasma-APIVersion": "2"
+}
