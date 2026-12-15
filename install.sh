@@ -14,7 +14,7 @@ declare -A DESC=(
   [wallpaper]="Wallpaper for desktop + lock screen"
   [splash]="Global theme + 'PRESS START' splash screen"
   [clock]="Widget: neon clock (top centre)"
-  [continue]="Widget: 'Continue' – recently played Steam games"
+  [continue]="Widget: 'Continue' – recently played Steam & Lutris games"
   [hud]="Widget: subtle system HUD (CPU/GPU/RAM)"
 )
 WALLPAPER="neonnight"

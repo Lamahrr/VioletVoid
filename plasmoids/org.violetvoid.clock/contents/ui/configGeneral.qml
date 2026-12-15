@@ -4,6 +4,12 @@ import org.kde.kirigami as Kirigami
 import org.kde.kcmutils as KCM
 
 KCM.SimpleKCM {
+    property var cfg_showSecondsDefault
+    property var cfg_use12hDefault
+    property var cfg_showDateDefault
+    property var cfg_showJapaneseDayDefault
+    property var cfg_showDayXpDefault
+    property var cfg_glowStrengthDefault
     property alias cfg_showSeconds: showSeconds.checked
     property alias cfg_use12h: use12h.checked
     property alias cfg_showDate: showDate.checked

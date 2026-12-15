@@ -4,7 +4,7 @@
 
 **A purple/black anime × gaming theme for KDE Plasma 6** — made on Bazzite, works on any Plasma 6 desktop.
 
-Neon night-city wallpaper · animated neon clock · *Continue* card for your Steam games · subtle system HUD · "PRESS START" splash screen
+Neon night-city wallpaper · animated neon clock · *Continue* card for your Steam & Lutris games · subtle system HUD · "PRESS START" splash screen
 
 ![Desktop](screenshots/desktop.jpg)
 
@@ -17,7 +17,7 @@ Neon night-city wallpaper · animated neon clock · *Continue* card for your Ste
 | 🎨 **Color scheme** | Near-black with violet undertone, purple accent, pink-violet links — for Qt *and* GTK apps |
 | 🌃 **3 wallpapers** | *Neon Night* (anime city, moon, sakura, katakana signs), *Flow* (minimal light ribbon), *Retro* (synthwave grid) — all original & procedurally generated, 4K |
 | 🕐 **Neon clock widget** | Big glowing time, blinking colon, date with Japanese weekday (火曜日) and a **DAY XP** bar that fills up over the day. Click to toggle seconds |
-| ▶️ **Continue widget** | Your last played Steam games with cover art and playtime. Hover → glow + play button, click → game launches |
+| ▶️ **Continue widget** | Your last played **Steam and Lutris** games with cover art and playtime. Hover → glow + play button, click → game launches in the right launcher |
 | 📊 **System HUD** | CPU / GPU / VRAM / RAM + temperatures as thin bars. Stays at 45 % opacity, lights up on hover, turns pink/red when things get hot |
 | 🎮 **Splash screen** | `V I O L E T V O I D` + blinking "PRESS START" + gradient loading bar |
 | 💻 **Konsole profile** | Matching terminal colors, Fira Code, slight blur |
@@ -58,7 +58,7 @@ The installer asks for every component (`[Y/n]`) and which wallpaper you want. A
 | `wallpaper` | Desktop + lock screen wallpaper |
 | `splash` | Global theme + "PRESS START" splash screen |
 | `clock` | Neon clock widget (top centre) |
-| `continue` | Steam *Continue* widget (bottom left) |
+| `continue` | *Continue* widget for Steam & Lutris (bottom left) |
 | `hud` | System HUD widget (bottom right) |
 
 Widgets are placed automatically based on your screen and panel sizes (plasmashell restarts once for ~3 s). Widgets you already placed keep their position when you re-run the installer.
@@ -70,7 +70,7 @@ Right-click a widget → **Configure…**
 ![Settings](screenshots/settings.jpg)
 
 - **Clock:** seconds · 12/24 h · date line · Japanese weekday · DAY XP bar · glow strength
-- **Continue:** number of games (1–5) · titles · playtime · custom Steam folder (native and Flatpak Steam are auto-detected)
+- **Continue:** Steam and/or Lutris · number of games (1–5) · titles · playtime · launcher badge · custom Steam/Lutris folders (native and Flatpak versions are auto-detected). Lutris entries that are just imported Steam games are skipped, so nothing shows up twice
 - **HUD:** each row (CPU/GPU/VRAM/RAM) · temperatures · header · idle opacity · which GPU (`gpu0`, `gpu1`, …)
 
 ## 🖼️ Wallpapers
@@ -92,7 +92,7 @@ python3 wallpapers/generate_retro.py     1920 1080 retro.png
 - KDE Plasma **6** (tested on Plasma 6.8 / Bazzite)
 - `python3` (Continue widget)
 - Recommended: fonts **Fira Code** and **Noto Sans CJK JP**, icon theme **Papirus** — the installer tells you if something is missing
-- Steam (optional — the Continue widget shows *NO STEAM FOUND* otherwise)
+- Steam and/or Lutris (optional — the Continue widget shows *NO LAUNCHER FOUND* otherwise)
 
 ## ↩️ Uninstall
 
@@ -110,6 +110,6 @@ Backups live in `~/.local/share/violetvoid/backups/`.
 ## 📄 License
 
 Code: **GPL-2.0-or-later** ([LICENSE](LICENSE)) · Wallpapers & images: **CC BY-SA 4.0** ([LICENSE-ASSETS.md](LICENSE-ASSETS.md))
-Game covers shown by the Continue widget come from your local Steam cache and are not part of this repo.
+Game covers shown by the Continue widget come from your local Steam/Lutris cache and are not part of this repo.
 
 Made with 💜 by **lamahr** · built with help from [Claude](https://claude.ai)

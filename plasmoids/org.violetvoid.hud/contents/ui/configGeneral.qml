@@ -4,6 +4,14 @@ import org.kde.kirigami as Kirigami
 import org.kde.kcmutils as KCM
 
 KCM.SimpleKCM {
+    property var cfg_showCpuDefault
+    property var cfg_showGpuDefault
+    property var cfg_showVramDefault
+    property var cfg_showRamDefault
+    property var cfg_showTempsDefault
+    property var cfg_showHeaderDefault
+    property var cfg_idleOpacityDefault
+    property var cfg_gpuIdDefault
     property alias cfg_showCpu: showCpu.checked
     property alias cfg_showGpu: showGpu.checked
     property alias cfg_showVram: showVram.checked
