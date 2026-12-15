@@ -112,4 +112,4 @@ Backups live in `~/.local/share/violetvoid/backups/`.
 Code: **GPL-2.0-or-later** ([LICENSE](LICENSE)) · Wallpapers & images: **CC BY-SA 4.0** ([LICENSE-ASSETS.md](LICENSE-ASSETS.md))
 Game covers shown by the Continue widget come from your local Steam cache and are not part of this repo.
 
-Made with 💜 by **lamahr**
+Made with 💜 by **lamahr** · built with help from [Claude](https://claude.ai)
