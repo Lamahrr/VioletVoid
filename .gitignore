@@ -8,3 +8,4 @@ __pycache__/
 *.pyc
 # full-size renders (the repo ships compressed .jpg)
 wallpapers/*.png
+store/
