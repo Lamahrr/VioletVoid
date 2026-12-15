@@ -35,16 +35,26 @@ WallpaperItem {
         screenGeometry: root.screenGeometry !== undefined ? root.screenGeometry : Qt.rect(0, 0, 0, 0)
     }
     property var screenGeometry: Plasmoid.containment ? Plasmoid.containment.screenGeometry : undefined
-    property int coveringCount: 0
-    readonly property bool covered: coveringCount > 0
+    // count covering windows fresh every time something changes – an incremental counter can drift
+    // (a window counted twice at start-up) and would then keep the animation paused forever
+    property bool covered: false
+    function recount() {
+        let c = false
+        for (let i = 0; i < coverWatch.count; i++) {
+            const o = coverWatch.objectAt(i)
+            if (o && o.covering) { c = true; break }
+        }
+        covered = c
+    }
     Instantiator {
+        id: coverWatch
         model: tasks
         delegate: QtObject {
             readonly property bool covering: model.IsMaximized === true || model.IsFullScreen === true
-            onCoveringChanged: root.coveringCount += covering ? 1 : -1
-            Component.onCompleted: if (covering) root.coveringCount += 1
-            Component.onDestruction: if (covering) root.coveringCount -= 1
+            onCoveringChanged: Qt.callLater(root.recount)
         }
+        onObjectAdded: Qt.callLater(root.recount)
+        onObjectRemoved: Qt.callLater(root.recount)
     }
 
     // ------------------------------------------------------------ scene, scaled like "crop" fill

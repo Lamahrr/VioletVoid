@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.3.2
+
+- Animated wallpaper: the 'pause while a window covers the desktop' check could get stuck and keep the animation paused even on an empty desktop – it now re-checks the window list on every change
+
 ## v1.3.1
 
 - Browser theme: images are PNG now – Chromium/Brave refused to load the theme with JPGs ("Could not load theme"), so nothing happened
