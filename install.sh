@@ -9,7 +9,7 @@ STATE="$D/violetvoid"
 ALL=(colors icons konsole wallpaper splash clock continue hud)
 declare -A DESC=(
   [colors]="Color scheme + purple accent + window decoration"
-  [icons]="Papirus-Dark icon theme (must be installed)"
+  [icons]="Papirus-Dark icons with purple folders (needs Papirus)"
   [konsole]="Konsole terminal profile"
   [wallpaper]="Wallpaper for desktop + lock screen"
   [splash]="Global theme + 'PRESS START' splash screen"
@@ -18,6 +18,7 @@ declare -A DESC=(
   [hud]="Widget: subtle system HUD (CPU/GPU/RAM)"
 )
 WALLPAPER="neonnight"
+FOLDERS="violet"
 YES=0; SELECTED=(); EXCLUDE=(); RESTART=1
 
 c() { printf '\e[38;2;192;132;252m%s\e[0m' "$*"; }
@@ -35,6 +36,8 @@ Usage: ./install.sh [options]
   -o, --only a,b,c        install only these components
   -x, --without a,b,c     install everything except these
   -w, --wallpaper NAME    neonnight (default) | flow | retro
+  -f, --folders COLOR     folder color for the icons: violet (default), magenta,
+                          pink, black, indigo, … or blue (= plain Papirus-Dark)
   -y, --yes               don't ask, use defaults / given options
       --no-restart        don't restart plasmashell (widgets appear after re-login)
   -l, --list              list components
@@ -54,6 +57,7 @@ while [ $# -gt 0 ]; do
     -o|--only) read -ra SELECTED <<<"$(split "$2")"; YES=1; shift ;;
     -x|--without) read -ra EXCLUDE <<<"$(split "$2")"; YES=1; shift ;;
     -w|--wallpaper) WALLPAPER="${2,,}"; shift ;;
+    -f|--folders) FOLDERS="${2,,}"; shift ;;
     -y|--yes) YES=1 ;;
     --no-restart) RESTART=0 ;;
     -l|--list) list; exit 0 ;;
@@ -73,7 +77,7 @@ for b in kwriteconfig6 kreadconfig6 plasma-apply-colorscheme kpackagetool6 plasm
   command -v "$b" >/dev/null || { echo "Missing $b – VioletVoid needs KDE Plasma 6."; exit 1; }
 done
 has_font() { fc-list : family 2>/dev/null | grep -i "^$1" >/dev/null; }
-has_icons() { [ -d /usr/share/icons/Papirus-Dark ] || [ -d "$HOME/.local/share/icons/Papirus-Dark" ] || [ -d "$HOME/.icons/Papirus-Dark" ]; }
+has_icons() { for d in /usr/share/icons "$HOME/.local/share/icons" "$HOME/.icons"; do [ -d "$d/Papirus-Dark" ] && [ -d "$d/Papirus" ] && return 0; done; return 1; }
 
 # ---------- choose components
 want=()
@@ -90,6 +94,10 @@ else
   if [[ " ${want[*]} " == *" wallpaper "* || " ${want[*]} " == *" splash "* ]]; then
     echo; read -rp "  Wallpaper: [1] Neon Night (anime city)  [2] Flow  [3] Retro grid  > " a
     case "$a" in 2) WALLPAPER=flow ;; 3) WALLPAPER=retro ;; *) WALLPAPER=neonnight ;; esac
+  fi
+  if [[ " ${want[*]} " == *" icons "* ]] && has_icons; then
+    read -rp "  Folder color: violet, magenta, pink, black, indigo, blue (original) … [violet] > " a
+    FOLDERS="${a,,}"; FOLDERS="${FOLDERS:-violet}"
   fi
   echo
 fi
@@ -143,10 +151,16 @@ if on colors; then
 fi
 if on icons; then
   if has_icons; then
-    info "Icons: Papirus-Dark"
-    /usr/libexec/plasma-changeicons Papirus-Dark 2>/dev/null || kwriteconfig6 --file kdeglobals --group Icons --key Theme Papirus-Dark
+    ERR=$(mktemp)
+    if ICON_THEME=$("$HERE/icons/papirus-folders.sh" "$FOLDERS" 2>"$ERR"); then
+      info "Icons: $ICON_THEME"
+    else
+      warn "$(cat "$ERR") – using plain Papirus-Dark"; ICON_THEME=Papirus-Dark
+    fi
+    rm -f "$ERR"
+    /usr/libexec/plasma-changeicons "$ICON_THEME" 2>/dev/null || kwriteconfig6 --file kdeglobals --group Icons --key Theme "$ICON_THEME"
   else
-    warn "Papirus-Dark not found – skipped (install papirus-icon-theme and re-run with --only icons)"
+    warn "Papirus icon theme not found – skipped (install papirus-icon-theme and re-run with --only icons)"
   fi
 fi
 if on konsole; then
