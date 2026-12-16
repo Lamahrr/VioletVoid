@@ -1,0 +1,132 @@
+/* VioletVoid for Decky CSS Loader — matches the VioletVoid KDE theme
+   https://github.com/Lamahrr/VioletVoid */
+
+:root {
+  --vv-accent: #a855f7;
+  --vv-glow: 12px;
+  --vv-bg: #0a0710;
+  --vv-bg-2: #110c1a;
+  --vv-surface: #1e152b;
+  --vv-text: #e8def5;
+  --vv-muted: #9a88b5;
+  --vv-wallpaper: none;
+
+  --vv-accent-hi: color-mix(in srgb, var(--vv-accent) 70%, white);
+  --vv-accent-soft: color-mix(in srgb, var(--vv-accent) 35%, transparent);
+  --vv-accent-faint: color-mix(in srgb, var(--vv-accent) 16%, transparent);
+  --vv-shadow: 0 0 var(--vv-glow) var(--vv-accent-soft);
+
+  /* Steam's own blue accent -> violet */
+  --gpColor-Blue: var(--vv-accent) !important;
+}
+
+/* ---------- toggles ---------- */
+.gamepaddialog_ToggleRail_2JtC3::before {
+  background: linear-gradient(90deg, var(--vv-accent), var(--vv-accent-hi)) !important;
+  box-shadow: var(--vv-shadow);
+}
+
+/* ---------- sliders ---------- */
+.gamepadslider_SliderTrack_Mq25N::before {
+  background: linear-gradient(90deg, var(--vv-accent), var(--vv-accent-hi)) !important;
+}
+.gamepadslider_SliderHandle_2yVKj {
+  box-shadow: var(--vv-shadow);
+}
+div .gamepadslider_SliderNotchTick_Fv1Ht.gamepadslider_TickActive_1gnUV {
+  background: var(--vv-accent) !important;
+}
+
+/* ---------- progress bars (downloads, updates) ---------- */
+.progressbar_ProgressBar_1-nHj > div,
+.header_HeaderDownloadProgressBarBackground_vo3Tt > div {
+  background: linear-gradient(90deg, var(--vv-accent), var(--vv-accent-hi)) !important;
+}
+
+/* ---------- controller focus ring ---------- */
+.focusring_FocusRing_1IZrQ {
+  border-color: var(--vv-accent-hi) !important;
+  box-shadow: 0 0 var(--vv-glow) var(--vv-accent) !important;
+}
+
+/* ---------- main menu (Steam button) ---------- */
+div .mainmenu_Item_2w9Tp .mainmenu_ActiveDot_1uLVH,
+.mainmenuapprunning_NavigationMenuItem_1G0K4 .mainmenuapprunning_ActiveDot_13YbV {
+  background: var(--vv-accent) !important;
+  box-shadow: var(--vv-shadow);
+}
+.mainmenu_Item_2w9Tp.gpfocus,
+.mainmenu_Item_2w9Tp:focus {
+  background: linear-gradient(90deg, var(--vv-accent-soft), transparent) !important;
+}
+
+/* ---------- quick access menu ---------- */
+.quickaccessmenu_Tab_1S76C.quickaccessmenu_Selected_2QHMu {
+  background: var(--vv-accent-soft) !important;
+  box-shadow: inset 3px 0 0 var(--vv-accent);
+}
+.quickaccessmenu_Title_34nl5 {
+  color: var(--vv-text);
+  text-shadow: 0 0 var(--vv-glow) var(--vv-accent-soft);
+}
+
+/* ---------- focused rows in settings, QAM and plugins ---------- */
+.gamepaddialog_Field_S-_La.gamepaddialog_HighlightOnFocus_wE4V6.gpfocus,
+.gamepaddialog_Field_S-_La.gamepaddialog_HighlightOnFocus_wE4V6.gpfocuswithin {
+  background: var(--vv-accent-faint) !important;
+  animation: none !important;
+}
+
+/* ---------- buttons ---------- */
+.DialogButton.gpfocus,
+.gamepaddialog_Button_1kn70.gpfocus,
+.DialogButton.Primary {
+  background: linear-gradient(90deg, var(--vv-accent), var(--vv-accent-hi)) !important;
+  color: #fff !important;
+  box-shadow: var(--vv-shadow);
+}
+
+/* Play / Install button on a game page */
+.BasicUI .appactionbutton_Green_3cI5T .appactionbutton_ButtonChild_2AzIX,
+.BasicUI .appactionbutton_ButtonChild_2AzIX.Focusable:focus {
+  background: linear-gradient(90deg, var(--vv-accent), var(--vv-accent-hi)) !important;
+  color: #fff !important;
+  box-shadow: var(--vv-shadow);
+}
+.BasicUI .appactionbutton_ButtonChild_2AzIX > svg,
+.appactionbutton_ButtonText_33cnX {
+  color: #fff !important;
+}
+
+/* ---------- tabs (library, store …) ---------- */
+.gamepadtabbedpage_Tab_3eEbS.gamepadtabbedpage_Selected_3Gp1b {
+  color: var(--vv-text) !important;
+  text-shadow: 0 0 var(--vv-glow) var(--vv-accent);
+}
+.gamepadtabbedpage_Tab_3eEbS.gamepadtabbedpage_Selected_3Gp1b::after {
+  background: var(--vv-accent) !important;
+}
+
+/* ---------- settings page list ---------- */
+.gamepadpagedsettings_PagedSettingsDialog_PageListItem_1ix7r.gamepadpagedsettings_Active_22LLB,
+.gamepadpagedsettings_PagedSettingsDialog_PageListItem_1ix7r:focus {
+  background: linear-gradient(90deg, var(--vv-accent-soft), transparent) !important;
+  border-left: 3px solid var(--vv-accent);
+}
+
+/* ---------- context menus ---------- */
+.gamepadcontextmenu_contextMenuItem_1sdvo.gamepadcontextmenu_Focused_X813r {
+  background: linear-gradient(90deg, var(--vv-accent), var(--vv-accent-hi)) !important;
+  color: #fff !important;
+}
+
+/* ---------- home: game carousel focus ---------- */
+.basicgamecarousel_BasicGameCarouselItem_3YYQ9.gpfocus,
+.basicgamecarousel_IsFocused_2KPrM {
+  box-shadow: 0 0 calc(var(--vv-glow) * 1.5) var(--vv-accent) !important;
+}
+
+/* ---------- loading spinner ---------- */
+.throbber_Throbber_7MdwT {
+  filter: hue-rotate(60deg) saturate(1.4);
+}

@@ -47,7 +47,8 @@ if [ $PURGE -eq 1 ]; then
     [ -d "$p" ] && kpackagetool6 -t Plasma/Wallpaper -r "$(basename "$p")" >/dev/null 2>&1 || true
   done
   rm -rf "$HOME/.cache/violetvoid" "$HOME/.icons/VioletVoid-cursors" "$D/icons/VioletVoid-cursors" \
-         "$HOME/.config/fastfetch/violetvoid.jsonc" "$HOME/.config/fastfetch/violetvoid-logo.txt"
+         "$HOME/.config/fastfetch/violetvoid.jsonc" "$HOME/.config/fastfetch/violetvoid-logo.txt" \
+         "$HOME/homebrew/themes/VioletVoid"
   echo "    (the browser theme in your Downloads folder stays – remove it in the browser first)"
   rm -rf "$D/plasma/look-and-feel/VioletVoid" "$D/wallpapers/VioletVoid-"* \
          "$D/color-schemes/VioletVoid.colors" "$D/konsole/VioletVoid.colorscheme" "$D/konsole/VioletVoid.profile"

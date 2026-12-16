@@ -1,0 +1,7 @@
+/* VioletVoid — one of the VioletVoid wallpapers behind the home screen */
+.gamepadui_BasicHome_3LYP1.gamepadui_OpaqueBackground_b084m {
+  background:
+    linear-gradient(180deg, rgba(10, 7, 16, 0.35) 0%, rgba(10, 7, 16, 0.85) 100%),
+    var(--vv-wallpaper) center / cover no-repeat,
+    var(--vv-bg) !important;
+}

@@ -30,6 +30,7 @@ Animated neon night-city wallpaper · neon clock · *Continue* card for your gam
 | 💻 **Konsole profile** | Matching terminal colors, Fira Code, slight blur |
 | 🌙 **fastfetch** | Crescent moon over a neon city as logo, violet keys, colored bars |
 | 🌐 **Browser theme** | Brave / Chrome / Chromium theme: dark violet tabs and toolbar, Neon Night on the new tab page |
+| 🎮 **Gaming Mode theme** | Decky CSS Loader theme for Steam Gaming Mode / Big Picture: violet toggles, sliders, buttons and focus glow, dark void menus, a matching on-screen keyboard and one of the VioletVoid wallpapers on the home screen. Accent color, glow and background are adjustable |
 
 **Everything is optional** — pick components in the installer, and switch widget features on/off in each widget's settings.
 
@@ -75,6 +76,7 @@ The installer asks for every component (`[Y/n]`) and which wallpaper you want. A
 | `konsole` | Konsole profile + colors |
 | `fastfetch` | fastfetch config + logo (your own `config.jsonc` is not touched; on Bazzite the `fastfetch` alias is pointed at it) |
 | `browser` | Brave/Chrome theme, copied to your *Downloads* folder (see below) |
+| `decky` | Gaming Mode theme for Decky CSS Loader (see below) |
 | `wallpaper` | Desktop + lock screen wallpaper (animated by default) |
 | `splash` | Global theme + "PRESS START" splash screen |
 | `clock` | Neon clock widget (top centre) |
@@ -85,6 +87,8 @@ The installer asks for every component (`[Y/n]`) and which wallpaper you want. A
 Widgets are placed automatically on your primary screen based on its size and your panels (plasmashell restarts once for ~3 s). Widgets you already placed keep their position when you re-run the installer.
 
 **Browser theme:** browsers only allow themes from their store or loaded by hand, so this is one manual step — open `brave://extensions` (or `chrome://extensions`), switch on **Developer mode**, click **Load unpacked** and pick `~/Downloads/VioletVoid-browser-theme`. Keep that folder; the browser reads the theme from it. Themes don't show up in the extension list – you'll just see the new colors right away. (Flatpak browsers can only see your Downloads folder, that's why it lands there.)
+
+**Gaming Mode theme:** needs [Decky Loader](https://decky.xyz) with the **CSS Loader** plugin. The installer copies the theme to `~/homebrew/themes/VioletVoid`; in Gaming Mode open *… › Decky › CSS Loader*, reload the themes and switch **VioletVoid** on. Options: accent (Violet, Neon Pink, Lavender, Deep Purple or your own color), neon glow (off / soft / strong), void menus, home background (void gradient, Neon Night, Flow, Retro or off) and the keyboard look. Works fine next to themes that change the layout (e.g. Clean Gameview).
 
 ## ⚙️ Widget settings
 

@@ -6,7 +6,7 @@ set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 D="$HOME/.local/share"
 STATE="$D/violetvoid"
-ALL=(colors icons cursor konsole fastfetch browser wallpaper splash clock continue hud nowplaying)
+ALL=(colors icons cursor konsole fastfetch browser decky wallpaper splash clock continue hud nowplaying)
 declare -A DESC=(
   [colors]="Color scheme + purple accent + window decoration"
   [icons]="Papirus-Dark icons with purple folders (needs Papirus)"
@@ -14,6 +14,7 @@ declare -A DESC=(
   [konsole]="Konsole terminal profile"
   [fastfetch]="fastfetch config with VioletVoid logo (keeps an existing config)"
   [browser]="Brave/Chrome theme (you load it once in the browser)"
+  [decky]="Steam Gaming Mode theme for Decky CSS Loader (needs Decky)"
   [wallpaper]="Wallpaper for desktop + lock screen (animated Neon Night)"
   [splash]="Global theme + 'PRESS START' splash screen"
   [clock]="Widget: neon clock (top centre)"
@@ -199,6 +200,16 @@ if on browser; then
   info "Browser theme copied to $DL/VioletVoid-browser-theme"
   echo "    Brave/Chrome: open brave://extensions (or chrome://extensions) › Developer mode ON ›"
   echo "    'Load unpacked' › pick that folder. Keep the folder – the browser reads the theme from it."
+fi
+if on decky; then
+  DECKY="$HOME/homebrew/themes"
+  if [ -d "$DECKY" ]; then
+    rm -rf "$DECKY/VioletVoid"; cp -r "$HERE/decky-theme/VioletVoid" "$DECKY/VioletVoid"
+    info "Decky theme copied to $DECKY/VioletVoid"
+    echo "    Gaming Mode: ... › Decky › CSS Loader › reload themes, then switch VioletVoid on."
+  else
+    warn "Decky Loader / CSS Loader not found ($DECKY) – skipped the Gaming Mode theme"
+  fi
 fi
 if on konsole; then
   info "Konsole profile"

@@ -1,0 +1,151 @@
+{
+  "name": "VioletVoid",
+  "author": "lamahr",
+  "version": "v1.0",
+  "description": "Purple & black anime x gaming look that matches the VioletVoid KDE theme: violet toggles, sliders, focus glow, dark void menus and an optional Neon Night home background.",
+  "target": "System-Wide",
+  "manifest_version": 6,
+  "inject": {
+    "shared.css": [
+      "SP",
+      "QuickAccess",
+      "MainMenu"
+    ]
+  },
+  "patches": {
+    "Accent": {
+      "type": "dropdown",
+      "default": "Violet",
+      "values": {
+        "Violet": {},
+        "Neon Pink": {
+          "--vv-accent": [
+            "#e879f9",
+            "SP",
+            "QuickAccess",
+            "MainMenu"
+          ]
+        },
+        "Lavender": {
+          "--vv-accent": [
+            "#c4b5fd",
+            "SP",
+            "QuickAccess",
+            "MainMenu"
+          ]
+        },
+        "Deep Purple": {
+          "--vv-accent": [
+            "#7c3aed",
+            "SP",
+            "QuickAccess",
+            "MainMenu"
+          ]
+        },
+        "Custom": {}
+      },
+      "components": [
+        {
+          "name": "Custom Accent",
+          "type": "color-picker",
+          "on": "Custom",
+          "default": "#a855f7",
+          "css_variable": "vv-accent",
+          "tabs": [
+            "SP",
+            "QuickAccess",
+            "MainMenu"
+          ]
+        }
+      ]
+    },
+    "Neon Glow": {
+      "type": "dropdown",
+      "default": "Soft",
+      "values": {
+        "Off": {
+          "--vv-glow": [
+            "0px",
+            "SP",
+            "QuickAccess",
+            "MainMenu"
+          ]
+        },
+        "Soft": {},
+        "Strong": {
+          "--vv-glow": [
+            "22px",
+            "SP",
+            "QuickAccess",
+            "MainMenu"
+          ]
+        }
+      }
+    },
+    "Void Menus": {
+      "type": "checkbox",
+      "default": "Yes",
+      "values": {
+        "Yes": {
+          "parts/menus.css": [
+            "SP",
+            "QuickAccess",
+            "MainMenu"
+          ]
+        },
+        "No": {}
+      }
+    },
+    "Home Background": {
+      "type": "dropdown",
+      "default": "Void Gradient",
+      "values": {
+        "Off": {},
+        "Void Gradient": {
+          "parts/home-gradient.css": [
+            "SP"
+          ]
+        },
+        "Neon Night": {
+          "parts/home-wallpaper.css": [
+            "SP"
+          ],
+          "--vv-wallpaper": [
+            "url(\"/themes_custom/VioletVoid/images/neonnight.jpg\")",
+            "SP"
+          ]
+        },
+        "Flow": {
+          "parts/home-wallpaper.css": [
+            "SP"
+          ],
+          "--vv-wallpaper": [
+            "url(\"/themes_custom/VioletVoid/images/flow.jpg\")",
+            "SP"
+          ]
+        },
+        "Retro": {
+          "parts/home-wallpaper.css": [
+            "SP"
+          ],
+          "--vv-wallpaper": [
+            "url(\"/themes_custom/VioletVoid/images/retro.jpg\")",
+            "SP"
+          ]
+        }
+      }
+    },
+    "Keyboard": {
+      "type": "checkbox",
+      "default": "Yes",
+      "values": {
+        "Yes": {
+          "parts/keyboard.css": [
+            "SP"
+          ]
+        },
+        "No": {}
+      }
+    }
+  }
+}

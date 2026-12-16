@@ -1,0 +1,45 @@
+/* VioletVoid — dark "void" backgrounds for menus */
+
+/* Quick access menu */
+.quickaccessmenu_QuickAccessMenu_V0cr-,
+.quickaccessmenu_PanelOuterNav_2BB6u {
+  background: linear-gradient(180deg, var(--vv-bg-2) 0%, var(--vv-bg) 100%) !important;
+}
+.quickaccessmenu_Tabs_3Ag1w {
+  background: var(--vv-bg) !important;
+  border-right: 1px solid var(--vv-accent-faint);
+}
+.quickaccessmenu_Title_34nl5 {
+  background: var(--vv-bg-2) !important;
+  box-shadow: 0 0 7px 12px var(--vv-bg-2) !important;
+}
+
+/* Steam main menu (left side) */
+.mainmenu_Menu_23IDi,
+.mainmenuapprunning_NavigationColumn_27FEg {
+  background: linear-gradient(180deg, var(--vv-bg-2) 0%, var(--vv-bg) 100%) !important;
+  border-right: 1px solid var(--vv-accent-faint);
+}
+.mainmenuapprunning_AppColumn_3FAI9 {
+  background: var(--vv-bg-2) !important;
+}
+
+/* Settings */
+.gamepadpagedsettings_PagedSettingsDialog_2P_CG {
+  background: radial-gradient(ellipse at top right, color-mix(in srgb, var(--vv-accent) 14%, var(--vv-bg)) 0%, var(--vv-bg) 60%) !important;
+}
+.gamepadpagedsettings_PagedSettingsDialog_PageListColumn_2EZ3o {
+  background: color-mix(in srgb, var(--vv-surface) 60%, transparent) !important;
+}
+
+/* Context menus and dialogs */
+.gamepaddialog_ModalPosition_30VHl > .gamepaddialog_GamepadDialogContent_3joNk {
+  background: linear-gradient(180deg, var(--vv-surface) 0%, var(--vv-bg-2) 100%) !important;
+  border: 1px solid var(--vv-accent-faint) !important;
+}
+
+/* Header and footer bars */
+.header_Header_1E_SL.header_HeaderOpaque_3x-XE,
+.footer_BasicFooter_3T1iF.footer_Opaque_2PZqi {
+  background: color-mix(in srgb, var(--vv-bg) 88%, transparent) !important;
+}

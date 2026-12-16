@@ -1,0 +1,7 @@
+/* VioletVoid — void gradient behind the home screen */
+.gamepadui_BasicHome_3LYP1.gamepadui_OpaqueBackground_b084m {
+  background:
+    radial-gradient(ellipse at 85% 0%, color-mix(in srgb, var(--vv-accent) 28%, transparent) 0%, transparent 55%),
+    radial-gradient(ellipse at 0% 100%, color-mix(in srgb, #e879f9 14%, transparent) 0%, transparent 50%),
+    var(--vv-bg) !important;
+}

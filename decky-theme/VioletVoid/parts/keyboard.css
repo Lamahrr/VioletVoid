@@ -1,0 +1,15 @@
+/* VioletVoid — on-screen keyboard */
+.virtualkeyboard_Keyboard_45rH7 {
+  background: var(--vv-bg) !important;
+  border-top: 1px solid var(--vv-accent-soft);
+}
+.virtualkeyboard_KeyboardKey_2KhPX {
+  background: var(--vv-surface) !important;
+  color: var(--vv-text) !important;
+}
+.virtualkeyboard_KeyboardKey_2KhPX.virtualkeyboard_Touched_3UFQq,
+.virtualkeyboard_KeyboardKey_2KhPX.gpfocus {
+  background: var(--vv-accent) !important;
+  color: #fff !important;
+  box-shadow: var(--vv-shadow);
+}
