@@ -10,3 +10,7 @@ All code (shell scripts, Python, QML, color schemes) is licensed under the
 
 Game cover art shown by the *Continue* widget is **not** part of this project: it is read at
 runtime from your own local Steam/Lutris cache and belongs to its respective owners.
+
+The Gaming Mode theme ships the **Outfit** font (`decky-theme/VioletVoid/fonts/Outfit.ttf`) by the
+Outfit Project Authors, licensed under the **SIL Open Font License 1.1** – see
+`decky-theme/VioletVoid/fonts/OFL.txt`.

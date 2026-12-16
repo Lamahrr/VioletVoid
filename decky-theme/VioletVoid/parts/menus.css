@@ -43,3 +43,11 @@
 .footer_BasicFooter_3T1iF.footer_Opaque_2PZqi {
   background: color-mix(in srgb, var(--vv-bg) 88%, transparent) !important;
 }
+
+/* Footer (button hints): fade into the background instead of a black bar */
+.footer_BasicFooter_3T1iF,
+.footer_BasicFooter_3T1iF.footer_Opaque_2PZqi {
+  background: linear-gradient(0deg, color-mix(in srgb, var(--vv-bg) 92%, transparent) 0%, color-mix(in srgb, var(--vv-bg) 55%, transparent) 100%) !important;
+  border-top: 1px solid var(--vv-accent-faint);
+  backdrop-filter: blur(14px);
+}

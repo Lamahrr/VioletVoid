@@ -1,0 +1,2 @@
+/* VioletVoid — Outfit for the whole Steam UI */
+body, .BasicUI, button, input { font-family: var(--vv-font) !important; }

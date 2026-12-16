@@ -1,8 +1,8 @@
 {
   "name": "VioletVoid",
   "author": "lamahr",
-  "version": "v1.0",
-  "description": "Purple & black anime x gaming look that matches the VioletVoid KDE theme: violet toggles, sliders, focus glow, dark void menus and an optional Neon Night home background.",
+  "version": "v1.1",
+  "description": "Purple & black, clean and modern \u2013 matches the VioletVoid KDE theme. Restyles Steam (toggles, sliders, buttons, focus glow, void menus, keyboard) and the Game Glance home screen (frosted glass, violet glow, Outfit font).",
   "target": "System-Wide",
   "manifest_version": 6,
   "inject": {
@@ -13,6 +13,55 @@
     ]
   },
   "patches": {
+    "Game Glance Home": {
+      "type": "dropdown",
+      "default": "VioletVoid",
+      "values": {
+        "VioletVoid": {
+          "parts/glance.css": [
+            "SP"
+          ],
+          "parts/glance-accent.css": [
+            "SP"
+          ]
+        },
+        "Game Art Colors": {
+          "parts/glance.css": [
+            "SP"
+          ],
+          "parts/glance-art.css": [
+            "SP"
+          ]
+        },
+        "Off": {}
+      }
+    },
+    "Font": {
+      "type": "dropdown",
+      "default": "Outfit (home)",
+      "values": {
+        "Outfit (home)": {
+          "parts/font.css": [
+            "SP",
+            "QuickAccess",
+            "MainMenu"
+          ]
+        },
+        "Outfit (everywhere)": {
+          "parts/font.css": [
+            "SP",
+            "QuickAccess",
+            "MainMenu"
+          ],
+          "parts/font-everywhere.css": [
+            "SP",
+            "QuickAccess",
+            "MainMenu"
+          ]
+        },
+        "Steam": {}
+      }
+    },
     "Accent": {
       "type": "dropdown",
       "default": "Violet",

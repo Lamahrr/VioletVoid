@@ -5,3 +5,11 @@
     var(--vv-wallpaper) center / cover no-repeat,
     var(--vv-bg) !important;
 }
+
+/* Game Glance: games without artwork */
+.gh-root .gh-hero-none {
+  background:
+    linear-gradient(180deg, rgba(10, 7, 16, 0.35) 0%, rgba(10, 7, 16, 0.85) 100%),
+    var(--vv-wallpaper) center / cover no-repeat,
+    var(--vv-bg) !important;
+}

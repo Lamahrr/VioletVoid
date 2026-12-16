@@ -1,0 +1,11 @@
+/* VioletVoid accent on Game Glance (instead of the color picked from the game art) */
+.gh-root.gh-root {
+  --glance-accent: var(--vv-accent) !important;
+  --glance-accent-text: color-mix(in srgb, var(--vv-accent) 70%, white) !important;
+}
+:root,
+.gg-hero,
+.gh-normal-cards,
+.gh-clean-info {
+  --gg-accent: var(--vv-accent) !important;
+}

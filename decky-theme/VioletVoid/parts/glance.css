@@ -1,0 +1,184 @@
+/* VioletVoid — restyle for the Game Glance home screen (gh-* classes).
+   Only looks change (colors, glass, glow, type, corners) – never sizes or
+   positions, because Game Glance measures them for its open animation. */
+
+.gh-root.gh-root {
+  --gh-ink: var(--vv-bg) !important;
+  --gh-on-accent: #fff !important;
+  --gh-r-card: 16px !important;
+  --gh-r-capsule: 14px !important;
+  /* re-derive here so 'game art colors' can swap --vv-accent on this element */
+  --vv-accent-hi: color-mix(in srgb, var(--vv-accent) 70%, white);
+  --vv-accent-soft: color-mix(in srgb, var(--vv-accent) 35%, transparent);
+  --vv-accent-faint: color-mix(in srgb, var(--vv-accent) 16%, transparent);
+}
+
+/* ---------- background ---------- */
+/* no artwork -> void gradient instead of flat black */
+.gh-root .gh-hero-none {
+  background:
+    radial-gradient(ellipse at 80% 10%, color-mix(in srgb, var(--vv-accent) 26%, transparent) 0%, transparent 55%),
+    radial-gradient(ellipse at 10% 95%, color-mix(in srgb, var(--vv-accent-2) 14%, transparent) 0%, transparent 50%),
+    var(--vv-bg) !important;
+}
+/* darken art towards the void colors (left for text, bottom for the row) */
+.gh-root .gh-scrim-page {
+  background:
+    linear-gradient(180deg, rgba(10, 7, 16, .55) 0px, rgba(10, 7, 16, 0) 90px),
+    linear-gradient(90deg, rgba(10, 7, 16, .78) 0%, rgba(10, 7, 16, .25) 50%, rgba(10, 7, 16, 0) 72%),
+    linear-gradient(180deg, rgba(10, 7, 16, 0) 45%, rgba(10, 7, 16, .82) 88%, var(--vv-bg) 100%),
+    radial-gradient(ellipse at 0% 100%, color-mix(in srgb, var(--vv-accent) 22%, transparent) 0%, transparent 55%) !important;
+}
+
+/* ---------- title block ---------- */
+.gh-root .gh-title {
+  font-family: var(--vv-font) !important;
+  font-weight: 700 !important;
+  letter-spacing: -.035em !important;
+  text-shadow: 0 2px 24px rgba(10, 7, 16, .65), 0 0 calc(var(--vv-glow) * 3) var(--vv-accent-faint) !important;
+}
+.gh-root .gh-eyebrow {
+  font-family: var(--vv-font) !important;
+  letter-spacing: .28em !important;
+  color: var(--vv-accent-hi) !important;
+  text-shadow: 0 0 var(--vv-glow) var(--vv-accent-soft) !important;
+}
+
+/* ---------- stat chips: frosted violet glass ---------- */
+.gh-root .gh-chip {
+  background: linear-gradient(160deg, rgba(30, 21, 43, .62) 0%, rgba(10, 7, 16, .5) 100%) !important;
+  border: 1px solid color-mix(in srgb, var(--vv-accent) 28%, rgba(255, 255, 255, .06)) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07), 0 10px 30px -12px rgba(0, 0, 0, .7) !important;
+  backdrop-filter: blur(18px) saturate(1.3) !important;
+}
+.gh-root .gh-chip-label {
+  font-family: var(--vv-font) !important;
+  color: var(--vv-muted) !important;
+}
+.gh-root .gh-chip-value {
+  font-family: var(--vv-font) !important;
+  font-weight: 600 !important;
+  color: var(--vv-text) !important;
+}
+.gh-root .gh-chip-bar { background: rgba(255, 255, 255, .08) !important; }
+.gh-root .gh-chip-fill { background: linear-gradient(90deg, var(--vv-accent), var(--vv-accent-2)) !important; }
+
+/* ---------- buttons ---------- */
+.gh-root .gh-btn {
+  font-family: var(--vv-font) !important;
+  font-weight: 600 !important;
+  background: rgba(17, 12, 26, .5) !important;
+  border: 1px solid color-mix(in srgb, var(--vv-accent) 30%, rgba(255, 255, 255, .08)) !important;
+  backdrop-filter: blur(16px) !important;
+  color: var(--vv-text) !important;
+}
+.gh-root .gh-btn-play,
+.gh-root .gh-btn-library {
+  background: linear-gradient(100deg, var(--vv-accent) 0%, color-mix(in srgb, var(--vv-accent) 55%, var(--vv-accent-2)) 100%) !important;
+  border-color: transparent !important;
+  color: #fff !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 0 10px 34px -10px var(--vv-accent) !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .25) !important;
+}
+.gh-root .gh-btn-play > .gh-play-arrow { border-left-color: rgba(255, 255, 255, .18) !important; }
+
+/* controller focus: violet ring + glow instead of a white outline */
+:where(html:not([data-gg-mouse])) .gh-root .gh-btn.gh-focus,
+:where(html:not([data-gg-mouse])) .gh-root .gh-btn:focus,
+:where(html:not([data-gg-mouse])) .gh-root .gh-actions > .gh-btn-play:has(+ .gh-btn-stream.gh-focus) {
+  box-shadow: 0 0 0 2px var(--vv-accent-hi), 0 0 calc(var(--vv-glow) * 2.5) var(--vv-accent), inset 0 1px 0 rgba(255, 255, 255, .25) !important;
+}
+:where(html:not([data-gg-mouse])) .gh-root .gh-actions > .gh-btn-stream.gh-focus,
+:where(html:not([data-gg-mouse])) .gh-root .gh-actions > .gh-btn-stream:focus {
+  box-shadow: none !important;
+}
+:where(html:not([data-gg-mouse])) .gh-root .gh-btn-circle.gh-focus,
+:where(html:not([data-gg-mouse])) .gh-root .gh-btn-circle:focus {
+  background: color-mix(in srgb, var(--vv-accent) 40%, rgba(17, 12, 26, .6)) !important;
+}
+
+/* store / source pill */
+.gh-root .gh-source:not(.gh-source-selectable),
+.gh-root .gh-x-pill {
+  font-family: var(--vv-font) !important;
+  background: rgba(17, 12, 26, .55) !important;
+  border-color: color-mix(in srgb, var(--vv-accent) 30%, rgba(255, 255, 255, .08)) !important;
+  backdrop-filter: blur(16px) !important;
+}
+
+/* ---------- recent games row ---------- */
+.gh-root .gh-cap {
+  background: linear-gradient(160deg, var(--vv-surface) 0%, var(--vv-bg-2) 100%) !important;
+  --gh-edge: color-mix(in srgb, var(--vv-accent) 18%, rgba(255, 255, 255, .06));
+}
+.gh-root .gh-cap.gh-cap-focus {
+  box-shadow: 0 0 0 1px var(--vv-accent), 0 24px 60px -18px var(--vv-accent) !important;
+}
+.gh-root .gh-recents-focus .gh-cap-sel,
+.gh-root .gh-recents-focus .gh-cap-lib-on,
+.gh-root .gh-recents:focus .gh-cap-sel,
+.gh-root .gh-recents:focus .gh-cap-lib-on {
+  box-shadow: 0 0 0 2px var(--vv-accent-hi), 0 0 calc(var(--vv-glow) * 3.5) calc(var(--vv-glow) / 4) var(--vv-accent) !important;
+  --gh-edge: color-mix(in srgb, var(--vv-accent-hi) 60%, transparent);
+}
+.gh-root .gh-cap-bar { background: linear-gradient(90deg, var(--vv-accent), var(--vv-accent-2)) !important; }
+.gh-root .gh-cap-new {
+  color: #fff !important;
+  background: linear-gradient(90deg, var(--vv-accent), var(--vv-accent-2)) !important;
+}
+
+/* ---------- tabs below (library, friends …) ---------- */
+.gh-root .gh-tab { font-family: var(--vv-font) !important; }
+.gh-root .gh-tab-line { background: linear-gradient(90deg, var(--vv-accent), var(--vv-accent-2)) !important; }
+:where(html:not([data-gg-mouse])) .gh-root .gh-tab.gh-tab-focus .gh-tab-line,
+:where(html:not([data-gg-mouse])) .gh-root .gh-tab:focus .gh-tab-line {
+  box-shadow: 0 0 14px 2px var(--vv-accent) !important;
+}
+.gh-root .gh-tab-count.gh-tab-count-on { color: var(--vv-accent-hi) !important; }
+
+/* cards in the lower sections */
+.gh-root .gh-card {
+  border-radius: var(--gh-r-card) !important;
+}
+
+/* ---------- top-right status pill (time, battery, avatar) ---------- */
+.gg-status-host .gh-status-pill {
+  font-family: var(--vv-font) !important;
+  background: rgba(17, 12, 26, .55) !important;
+  border-color: color-mix(in srgb, var(--vv-accent) 30%, rgba(255, 255, 255, .08)) !important;
+  backdrop-filter: blur(16px) !important;
+  color: var(--vv-text) !important;
+}
+.gg-status-host .gh-status-avatar { border-color: var(--vv-accent-hi) !important; }
+
+/* ---------- game page (opened from Glance) + lower cards ---------- */
+:root {
+  --gg-glass: linear-gradient(160deg, rgba(30, 21, 43, .55) 0%, rgba(10, 7, 16, .45) 100%) !important;
+  --gg-border: color-mix(in srgb, var(--vv-accent) 26%, rgba(255, 255, 255, .06)) !important;
+  --gg-muted: var(--vv-muted) !important;
+}
+.gg-hero,
+.gg-hero .gg-title,
+.gg-hero .gg-eyebrow { font-family: var(--vv-font) !important; }
+.gg-hero .gg-eyebrow { letter-spacing: .28em !important; }
+.gg-card,
+.gh-root .gh-normal-card,
+.gh-root .gh-clean-info {
+  background: linear-gradient(160deg, rgba(30, 21, 43, .6) 0%, rgba(10, 7, 16, .5) 100%) !important;
+  border-color: color-mix(in srgb, var(--vv-accent) 26%, rgba(255, 255, 255, .06)) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06);
+  backdrop-filter: blur(18px) saturate(1.3) !important;
+}
+.gh-root .gh-card {
+  background: rgba(17, 12, 26, .5) !important;
+  font-family: var(--vv-font) !important;
+}
+.gh-root .gh-card-shade { background: linear-gradient(180deg, rgba(10, 7, 16, 0) 30%, rgba(10, 7, 16, .9) 100%) !important; }
+.gh-root .gh-card-bar { background: linear-gradient(90deg, var(--vv-accent), var(--vv-accent-2)) !important; }
+.gh-root .gh-lib-label,
+.gh-root .gh-feed-row-title,
+.gh-root .gh-ghost-label { font-family: var(--vv-font) !important; }
+.gh-root .gh-ghost-icon {
+  background: var(--vv-accent-faint) !important;
+  border-color: var(--vv-accent-soft) !important;
+}

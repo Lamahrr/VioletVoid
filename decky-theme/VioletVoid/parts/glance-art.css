@@ -1,0 +1,5 @@
+/* Game Glance: keep the accent picked from each game's art, VioletVoid style around it */
+.gh-root.gh-root {
+  --vv-accent: var(--glance-accent) !important;
+  --vv-accent-2: color-mix(in srgb, var(--glance-accent) 60%, #e879f9) !important;
+}

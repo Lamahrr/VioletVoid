@@ -2,7 +2,7 @@
 
 ## v1.4
 
-- **Gaming Mode theme** for Decky CSS Loader: VioletVoid in Steam Gaming Mode / Big Picture – violet toggles, sliders, progress bars, buttons and controller focus glow, dark menus (Quick Access, Steam menu, settings, dialogs), on-screen keyboard and the VioletVoid wallpapers as home background. New installer component `decky`
+- **Gaming Mode theme** for Decky CSS Loader: VioletVoid in Steam Gaming Mode / Big Picture – clean and minimal with frosted-glass chips and buttons, gradient play button, violet focus glow and the Outfit font. Restyles the Game Glance home screen (optionally keeping each game's art color), Quick Access, Steam menu, settings, dialogs, footer and on-screen keyboard; the VioletVoid wallpapers can be the home background. New installer component `decky`
 
 ## v1.3.2
 

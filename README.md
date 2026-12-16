@@ -30,7 +30,7 @@ Animated neon night-city wallpaper · neon clock · *Continue* card for your gam
 | 💻 **Konsole profile** | Matching terminal colors, Fira Code, slight blur |
 | 🌙 **fastfetch** | Crescent moon over a neon city as logo, violet keys, colored bars |
 | 🌐 **Browser theme** | Brave / Chrome / Chromium theme: dark violet tabs and toolbar, Neon Night on the new tab page |
-| 🎮 **Gaming Mode theme** | Decky CSS Loader theme for Steam Gaming Mode / Big Picture: violet toggles, sliders, buttons and focus glow, dark void menus, a matching on-screen keyboard and one of the VioletVoid wallpapers on the home screen. Accent color, glow and background are adjustable |
+| 🎮 **Gaming Mode theme** | Decky CSS Loader theme for Steam Gaming Mode / Big Picture: clean, minimal and violet – frosted-glass stat chips and buttons, gradient play button, neon focus glow, Outfit font, dark void menus and a matching on-screen keyboard. Restyles the *Game Glance* plugin home screen too, if you use it |
 
 **Everything is optional** — pick components in the installer, and switch widget features on/off in each widget's settings.
 
@@ -88,7 +88,16 @@ Widgets are placed automatically on your primary screen based on its size and yo
 
 **Browser theme:** browsers only allow themes from their store or loaded by hand, so this is one manual step — open `brave://extensions` (or `chrome://extensions`), switch on **Developer mode**, click **Load unpacked** and pick `~/Downloads/VioletVoid-browser-theme`. Keep that folder; the browser reads the theme from it. Themes don't show up in the extension list – you'll just see the new colors right away. (Flatpak browsers can only see your Downloads folder, that's why it lands there.)
 
-**Gaming Mode theme:** needs [Decky Loader](https://decky.xyz) with the **CSS Loader** plugin. The installer copies the theme to `~/homebrew/themes/VioletVoid`; in Gaming Mode open *… › Decky › CSS Loader*, reload the themes and switch **VioletVoid** on. Options: accent (Violet, Neon Pink, Lavender, Deep Purple or your own color), neon glow (off / soft / strong), void menus, home background (void gradient, Neon Night, Flow, Retro or off) and the keyboard look. Works fine next to themes that change the layout (e.g. Clean Gameview).
+**Gaming Mode theme:** needs [Decky Loader](https://decky.xyz) with the **CSS Loader** plugin. The installer copies the theme to `~/homebrew/themes/VioletVoid`; in Gaming Mode open *… › Decky › CSS Loader*, reload the themes and switch **VioletVoid** on. Options:
+
+- **Game Glance Home** – if you use the *Game Glance* plugin (big game title, stat chips, play button and recent games on the home screen): *VioletVoid* (violet everywhere), *Game Art Colors* (keeps the color Game Glance picks from each game's art, VioletVoid style around it) or *Off*
+- **Font** – Outfit on the home screen, Outfit everywhere, or Steam's own font
+- **Accent** – Violet, Neon Pink, Lavender, Deep Purple or your own color
+- **Neon Glow** – off / soft / strong
+- **Void Menus**, **Keyboard** – dark violet Quick Access, Steam menu, settings, dialogs and keyboard
+- **Home Background** – void gradient, Neon Night, Flow, Retro or off (with Game Glance it shows behind games without artwork)
+
+Works next to themes that change the layout (e.g. Clean Gameview).
 
 ## ⚙️ Widget settings
 
