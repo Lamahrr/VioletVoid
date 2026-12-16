@@ -289,3 +289,7 @@ has_font "Fira Code" || warn "Font 'Fira Code' not found – widgets fall back t
 has_font "Noto Sans CJK" || warn "Font 'Noto Sans CJK JP' not found – Japanese text may not render"
 echo; info "Done! Right-click a widget › Configure to switch its features on/off."
 echo "    Undo everything: $HERE/uninstall.sh"
+if [ -d "$HOME/homebrew/themes" ] && [ ! -d "$HOME/homebrew/themes/VioletVoid" ]; then
+  echo; info "Decky Loader found – for the full experience get the Gaming Mode half too:"
+  echo "    https://github.com/Lamahrr/VioletVoid-Decky"
+fi

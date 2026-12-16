@@ -13,6 +13,17 @@ Animated neon night-city wallpaper · neon clock · *Continue* card for your gam
 
 </div>
 
+> [!TIP]
+> **🌌 Get the FULL EXPERIENCE – use both!**
+> VioletVoid comes in two parts, because they run in two different places:
+>
+> | | Repo | For |
+> |---|---|---|
+> | 🖥️ | **VioletVoid** *(you are here)* | the **desktop** (KDE Plasma 6): colors, animated wallpaper, widgets, cursor, splash, terminal, browser |
+> | 🎮 | **[VioletVoid for Decky](https://github.com/Lamahrr/VioletVoid-Decky)** | **Gaming Mode / Big Picture** via Decky Loader + CSS Loader: glass split home layout, violet Steam UI, void menus |
+>
+> Each works on its own – but with both, your whole Bazzite / SteamOS machine looks like one piece, from the desktop to the couch.
+
 ## ✨ Features
 
 | | |
@@ -53,6 +64,8 @@ git clone https://github.com/Lamahrr/VioletVoid.git
 cd VioletVoid
 ./install.sh
 ```
+
+**Gaming Mode too?** Install [VioletVoid for Decky](https://github.com/Lamahrr/VioletVoid-Decky) as well – the installer reminds you if it finds Decky Loader.
 
 The installer asks for every component (`[Y/n]`) and which wallpaper you want. A backup of your current look is made automatically.
 
