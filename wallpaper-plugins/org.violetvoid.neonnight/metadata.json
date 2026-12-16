@@ -8,7 +8,7 @@
         "Id": "org.violetvoid.neonnight",
         "License": "GPL-2.0-or-later",
         "Name": "VioletVoid Neon Night (animated)",
-        "Version": "1.3",
+        "Version": "1.3.2",
         "Website": "https://github.com/Lamahrr/VioletVoid"
     },
     "X-KDE-ParentApp": "org.kde.plasmashell"
