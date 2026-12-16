@@ -20,7 +20,7 @@ Animated neon night-city wallpaper · neon clock · *Continue* card for your gam
 > | | Repo | For |
 > |---|---|---|
 > | 🖥️ | **VioletVoid** *(you are here)* | the **desktop** (KDE Plasma 6): colors, animated wallpaper, widgets, cursor, splash, terminal, browser |
-> | 🎮 | **[VioletVoid for Decky](https://github.com/Lamahrr/VioletVoid-Decky)** | **Gaming Mode / Big Picture** via Decky Loader + CSS Loader: glass split home layout, violet Steam UI, void menus |
+> | 🎮 | **[VioletVoid for Decky](https://github.com/Lamahrr/VioletVoid-Decky)** | **Gaming Mode / Big Picture** via Decky Loader + CSS Loader: slim glass bar home layout, violet Steam UI, void menus |
 >
 > Each works on its own – but with both, your whole Bazzite / SteamOS machine looks like one piece, from the desktop to the couch.
 
