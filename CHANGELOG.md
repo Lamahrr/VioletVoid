@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.3.3
+
+- **Full experience:** VioletVoid now has a Gaming Mode half – [VioletVoid for Decky](https://github.com/Lamahrr/VioletVoid-Decky) (separate repo, for Decky Loader + CSS Loader). README points to it, and the installer mentions it when it finds Decky Loader
+
 ## v1.3.2
 
 - Animated wallpaper: the 'pause while a window covers the desktop' check could get stuck and keep the animation paused even on an empty desktop – it now re-checks the window list on every change
