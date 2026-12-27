@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.3.5
+
+- **Continue:** covers for newer Steam games too – Steam keeps their art under a different address, so v1.3.4 still left some of them blank. Continue now asks Steam's store for the right address
+
 ## v1.3.4
 
 - **Continue:** Steam games no longer show up without a cover. Steam only keeps cover art for games it has displayed in your library, and newer Steam versions name it differently – Continue now also finds those covers, and if none is on disk it fetches the official one from Steam once and keeps it in `~/.cache/violetvoid/covers/` (reported on Reddit – thanks!)
