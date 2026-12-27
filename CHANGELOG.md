@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.3.4
+
+- **Continue:** Steam games no longer show up without a cover. Steam only keeps cover art for games it has displayed in your library, and newer Steam versions name it differently – Continue now also finds those covers, and if none is on disk it fetches the official one from Steam once and keeps it in `~/.cache/violetvoid/covers/` (reported on Reddit – thanks!)
+
 ## v1.3.3
 
 - **Full experience:** VioletVoid now has a Gaming Mode half – [VioletVoid for Decky](https://github.com/Lamahrr/VioletVoid-Decky) (separate repo, for Decky Loader + CSS Loader). README points to it, and the installer mentions it when it finds Decky Loader
