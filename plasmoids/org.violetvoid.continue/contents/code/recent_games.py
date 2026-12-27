@@ -76,7 +76,7 @@ def signature():
             m = os.stat(f); st.append(f"{f}:{m.st_mtime_ns}:{m.st_size}")
         except OSError:
             pass
-    key = json.dumps([vars(args), st, 5], sort_keys=True)
+    key = json.dumps([vars(args), st, 6], sort_keys=True)
     return hashlib.sha1(key.encode()).hexdigest()
 
 CACHE_DIR = home("~/.cache/violetvoid")
@@ -325,17 +325,33 @@ def cdn_cover(appid):
     d = os.path.join(CACHE_DIR, "covers"); f = os.path.join(d, f"{appid}.jpg")
     if os.path.isfile(f): return f if os.path.getsize(f) else ""
     if os.environ.get("VIOLETVOID_NO_DOWNLOAD"): return ""
-    import urllib.request
+    import urllib.request, urllib.parse
     os.makedirs(d, exist_ok=True)
-    for url in (f"https://shared.steamstatic.com/store_item_assets/steam/apps/{appid}/library_600x900.jpg",
-                f"https://cdn.cloudflare.steamstatic.com/steam/apps/{appid}/library_600x900.jpg"):
+    def get(url):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "VioletVoid"}), timeout=4) as r:
-                body = r.read()
-            if body[:3] == b"\xff\xd8\xff":
-                open(f + ".tmp", "wb").write(body); os.replace(f + ".tmp", f); return f
+                return r.read()
+        except Exception:
+            return b""
+    def asset_urls():
+        # older games: fixed path
+        yield f"https://shared.steamstatic.com/store_item_assets/steam/apps/{appid}/library_600x900.jpg"
+        # newer games keep their art under a hashed folder – ask Steam's store API for the real path
+        q = json.dumps({"ids": [{"appid": int(appid)}], "context": {"language": "english", "country_code": "US"},
+                        "data_request": {"include_assets": True}})
+        try:
+            item = json.loads(get("https://api.steampowered.com/IStoreBrowseService/GetItems/v1?input_json="
+                                  + urllib.parse.quote(q)))["response"]["store_items"][0]
+            a = item.get("assets", {}); fmt = a.get("asset_url_format", "")
+            for k in ("library_capsule", "library_capsule_2x"):
+                if fmt and a.get(k):
+                    yield "https://shared.steamstatic.com/store_item_assets/" + fmt.replace("${FILENAME}", a[k])
         except Exception:
             pass
+    for url in asset_urls():
+        body = get(url)
+        if body[:3] == b"\xff\xd8\xff":
+            open(f + ".tmp", "wb").write(body); os.replace(f + ".tmp", f); return f
     return ""
 
 for g in merged:
